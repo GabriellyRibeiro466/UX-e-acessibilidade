@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guia Amigo - Tecnologia Segura para a Melhor Idade</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Inputs invisíveis que servem de estado para controlar as fontes e cores via CSS -->
+  <input type="checkbox" id="toggle-contraste" class="sr-only">
+  
+  <input type="radio" name="font-size" id="font-normal" checked class="sr-only">
+  <input type="radio" name="font-size" id="font-grande" class="sr-only">
+  <input type="radio" name="font-size" id="font-gigante" class="sr-only">
+
+  <!-- Envoltório Principal do App -->
+  <div class="app-wrapper">
+    
+    <!-- Cabeçalho Principal -->
+    <header>
+      <h1>👵 Guia Amigo 👴</h1>
+      <p class="subtitulo">Sua tecnologia diária de forma simples, segura e sem complicações.</p>
+      
+      <!-- Painel de Acessibilidade -->
+      <div class="painel-acessibilidade">
+        <span class="painel-label">⚙️ Ajustes de Visualização:</span>
+        <div class="botoes-controle">
+          
+          <!-- Botões de Controle de Fonte -->
+          <label for="font-normal" class="btn-controle btn-font-normal" tabindex="0" role="button" aria-label="Texto de tamanho normal">
+            A
+          </label>
+          <label for="font-grande" class="btn-controle btn-font-grande" tabindex="0" role="button" aria-label="Texto de tamanho grande">
+            A+
+          </label>
+          <label for="font-gigante" class="btn-controle btn-font-gigante" tabindex="0" role="button" aria-label="Texto de tamanho extra grande">
+            A++
+          </label>
+          
+          <!-- Botão de Alto Contraste -->
+          <label for="toggle-contraste" class="btn-controle btn-alto-contraste" tabindex="0" role="button">
+            🌓 Alto Contraste
+          </label>
+
+        </div>
+      </div>
+    </header>
+
+    <!-- Atalhos de Navegação Rápida -->
+    <nav aria-label="Navegação rápida">
+      <div class="menu-ancoras">
+        <a href="#seguranca" class="link-ancora">
+          <span>🔒</span>
+          Segurança Digital
+        </a>
+        <a href="#dicas-uso" class="link-ancora">
+          <span>📱</span>
+          Dicas do Aparelho
+        </a>
+        <a href="#diario" class="link-ancora">
+          <span>✅</span>
+          Meu Diário Seguro
+        </a>
+        <a href="#emergencia" class="link-ancora">
+          <span>🚨</span>
+          Ajuda e Contatos
+        </a>
+      </div>
+    </nav>
+
+    <!-- SEÇÃO: SEGURANÇA DIGITAL -->
+    <section id="seguranca" tabindex="-1">
+      <h2>🔒 Segurança Digital</h2>
+      <p style="margin-bottom: 20px;">Clique nos títulos abaixo para ler as dicas completas e se proteger de fraudes:</p>
+
+      <!-- Dica 1 -->
+      <details>
+        <summary>Como identificar um Golpe no WhatsApp?</summary>
+        <div class="detalhes-conteudo">
+          <p>O golpe mais comum é quando alguém finge ser um familiar usando um <strong>número de telefone novo</strong> e pede dinheiro urgente.</p>
+          <div class="alerta-caixa">
+            ⚠️ O que fazer: Nunca envie dinheiro na hora! Desligue e ligue diretamente para o número antigo do seu parente para confirmar se é ele mesmo.
+          </div>
+        </div>
+      </details>
+
+      <!-- Dica 2 -->
+      <details>
+        <summary>O perigo das "Promoções Boas Demais"</summary>
+        <div class="detalhes-conteudo">
+          <p>Links recebidos por mensagens oferecendo prêmios grátis, descontos gigantescos ou saques de dinheiro esquecido geralmente são falsos.</p>
+          <div class="alerta-caixa">
+            ⚠️ O que fazer: Não clique no link. Empresas reais e bancos nunca dão prêmios sem que você tenha participado oficialmente de uma promoção.
+          </div>
+        </div>
+      </details>
+
+      <!-- Dica 3 -->
+      <details>
+        <summary>Como criar senhas seguras e fáceis de lembrar</summary>
+        <div class="detalhes-conteudo">
+          <p>Evite usar datas de nascimento ou o nome de parentes. Essas informações são fáceis de descobrir.</p>
+          <div class="sucesso-caixa">
+            💡 Dica de Ouro: Pense em uma frase divertida que você goste, use a primeira letra de cada palavra e misture com algum número. 
+            <br><br>
+            <em>Exemplo: "Meu bolo favorito é o de cenoura 1" vira: <strong>Mbfeodc1</strong></em>. 
+            Anote suas senhas em um caderno físico guardado em local seguro na sua casa.
+          </div>
+        </div>
+      </details>
+
+      <!-- Dica 4 -->
+      <details>
+        <summary>Mentiras na Internet (Fake News)</summary>
+        <div class="detalhes-conteudo">
+          <p>Muitas notícias chocantes ou curas milagrosas de doenças compartilhadas em redes sociais são mentiras criadas para assustar.</p>
+          <div class="sucesso-caixa">
+            💡 Como agir: Antes de repassar uma informação que pareça urgente ou assustadora, pergunte para alguém de confiança ou veja se a notícia saiu em canais de televisão famosos.
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- SEÇÃO: DICAS DO APARELHO -->
+    <section id="dicas-uso" tabindex="-1">
+      <h2>📱 Dicas para usar o Celular</h2>
+      <p style="margin-bottom: 20px;">Dicas fáceis para deixar o uso do celular mais confortável para a sua visão e postura.</p>
+
+      <!-- Dica Conforto 1 -->
+      <details>
+        <summary>Evite dores nos olhos e de cabeça</summary>
+        <div class="detalhes-conteudo">
+          <p>A luz muito forte do celular no escuro pode cansar a sua vista rapidamente.</p>
+          <div class="sucesso-caixa">
+            🌞 Dica: Ative o "Brilho Automático" nas configurações do seu celular. Ele se adapta sozinho à iluminação da sua casa.
+          </div>
+        </div>
+      </details>
+
+      <!-- Dica Conforto 2 -->
+      <details>
+        <summary>A postura correta para mexer no celular</summary>
+        <div class="detalhes-conteudo">
+          <p>Olhar para baixo por muito tempo força o seu pescoço e pode causar dores nas costas.</p>
+          <div class="sucesso-caixa">
+            🧘 Dica: Tente segurar o celular mais perto da altura dos seus olhos e apoie os braços em uma mesa ou almofada para descansar os ombros.
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- SEÇÃO: DIÁRIO SEGURO (CHECKLIST) -->
+    <section id="diario" tabindex="-1">
+      <h2>✅ Meu Diário Seguro</h2>
+      <p>Marque abaixo as ações de segurança que você já realizou hoje. Mantenha o hábito diariamente!</p>
+      
+      <ul class="checklist-seguranca">
+        <li>
+          <label class="checklist-item">
+            <input type="checkbox">
+            <span>Não passei nenhuma senha para ninguém por telefone ou mensagem.</span>
+          </label>
+        </li>
+        <li>
+          <label class="checklist-item">
+            <input type="checkbox">
+            <span>Desconfiei de mensagens de números desconhecidos pedindo dinheiro.</span>
+          </label>
+        </li>
+        <li>
+          <label class="checklist-item">
+            <input type="checkbox">
+            <span>Evitei clicar em links misteriosos ou promessas de prêmios fáceis.</span>
+          </label>
+        </li>
+        <li>
+          <label class="checklist-item">
+            <input type="checkbox">
+            <span>Meu celular está com uma senha ou desenho seguro para desbloquear a tela.</span>
+          </label>
+        </li>
+        <li>
+          <label class="checklist-item">
+            <input type="checkbox">
+            <span>Descansei meus olhos ficando um pouco longe das telas após 1 hora de uso.</span>
+          </label>
+        </li>
+      </ul>
+    </section>
+
+    <!-- SEÇÃO: AJUDA E CONTATOS DE EMERGÊNCIA -->
+    <section id="emergencia" tabindex="-1">
+      <h2>🚨 Ajuda e Contatos Úteis</h2>
+      <p style="margin-bottom: 20px;">Em caso de dúvidas, suspeitas ou emergências, utilize as ligações diretas clicando nos botões abaixo:</p>
+
+      <div class="contato-grade">
+        
+        <!-- Polícia -->
+        <div class="cartao-contato">
+          <h3>Polícia Militar</h3>
+          <p>Para emergências de segurança e fraudes ativas.</p>
+          <a href="tel:190" class="btn-ligar">📞 Ligar 190</a>
+        </div>
+
+        <!-- Disque 100 -->
+        <div class="cartao-contato">
+          <h3>Direitos Humanos (Disque 100)</h3>
+          <p>Denúncias de golpes e violência financeira contra idosos.</p>
+          <a href="tel:100" class="btn-ligar">📞 Ligar 100</a>
+        </div>
+
+      </div>
+
+      <div class="sucesso-caixa" style="margin-top: 25px;">
+        💡 <strong>Recomendação Familiar:</strong> Salve o contato de seus filhos, netos ou vizinhos de confiança na tela inicial do seu celular usando "Favoritos" ou widgets rápidos para facilitar a discagem.
+      </div>
+    </section>
+
+    <!-- Botão de retorno ao topo do aplicativo -->
+    <a href="#" class="ir-topo">⬆️ Voltar para o Topo</a>
+
+    <!-- Rodapé -->
+    <footer>
+      <p>Desenvolvido para apoiar a inclusão digital e a segurança dos nossos queridos idosos.</p>
+      <p style="margin-top: 10px; font-weight: bold;">Guia Amigo © 2026</p>
+    </footer>
+
+  </div>
+
+</body>
+</html>

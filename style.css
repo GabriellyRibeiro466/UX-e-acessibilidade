@@ -1,0 +1,451 @@
+/* -------------------------------------------------------------
+       FONTES E PALETA DE CORES ACESSÍVEL (Padrão WCAG Alto Contraste)
+       ------------------------------------------------------------- */
+:root {
+    /* Tema Claro (Padrão) */
+    --bg-principal: #f4f6f9;
+    --bg-card: #ffffff;
+    --texto-principal: #1a202c;
+    --texto-secundario: #4a5568;
+    --cor-primaria: #004b93;
+    /* Azul escuro com alto contraste */
+    --cor-secundaria: #e6f0fa;
+    --cor-destaque: #2e7d32;
+    /* Verde para sucesso */
+    --cor-alerta: #c62828;
+    /* Vermelho para avisos */
+    --borda: #cbd5e1;
+
+    /* Tamanho Base de Fonte padrão para Idosos (Maior que o comum) */
+    --tamanho-base: 19px;
+    --raio-borda: 16px;
+}
+
+/* Reset Geral de Acessibilidade */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+}
+
+body {
+    background-color: var(--bg-principal);
+    color: var(--texto-principal);
+    transition: background-color 0.3s, color 0.3s;
+    padding-bottom: 60px;
+}
+
+/* Esconder inputs de controle por trás da interatividade CSS */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* -------------------------------------------------------------
+       LÓGICA DOS CONTROLES EM CSS PURO (Sem JavaScript)
+       ------------------------------------------------------------- */
+
+/* 1. Modo Escuro/Alto Contraste */
+#toggle-contraste:checked~.app-wrapper {
+    --bg-principal: #0f172a;
+    --bg-card: #1e293b;
+    --texto-principal: #f8fafc;
+    --texto-secundario: #cbd5e1;
+    --cor-primaria: #38bdf8;
+    /* Azul claro de alto brilho no escuro */
+    --cor-secundaria: #1e293b;
+    --cor-destaque: #4ade80;
+    --cor-alerta: #f87171;
+    --borda: #475569;
+}
+
+/* 2. Controle de Tamanho do Texto */
+#font-normal:checked~.app-wrapper {
+    --tamanho-base: 19px;
+}
+
+#font-grande:checked~.app-wrapper {
+    --tamanho-base: 23px;
+}
+
+#font-gigante:checked~.app-wrapper {
+    --tamanho-base: 27px;
+}
+
+/* Ativação visual dos botões de controle selecionados */
+#font-normal:checked~.app-wrapper .btn-font-normal,
+#font-grande:checked~.app-wrapper .btn-font-grande,
+#font-gigante:checked~.app-wrapper .btn-font-gigante {
+    background-color: var(--cor-primaria);
+    color: var(--bg-card);
+    outline: 3px solid var(--texto-principal);
+}
+
+#toggle-contraste:checked~.app-wrapper .btn-alto-contraste {
+    background-color: #f59e0b;
+    color: #000000;
+    outline: 3px solid #ffffff;
+}
+
+/* -------------------------------------------------------------
+       ESTILIZAÇÃO DO APLICATIVO
+       ------------------------------------------------------------- */
+
+.app-wrapper {
+    font-size: var(--tamanho-base);
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 15px;
+}
+
+/* Cabeçalho */
+header {
+    background-color: var(--bg-card);
+    border: 3px solid var(--borda);
+    border-radius: var(--raio-borda);
+    padding: 24px;
+    margin-bottom: 20px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+h1 {
+    font-size: 2rem;
+    color: var(--cor-primaria);
+    margin-bottom: 10px;
+}
+
+.subtitulo {
+    font-size: 1.1rem;
+    color: var(--texto-secundario);
+    margin-bottom: 20px;
+}
+
+/* Painel de Acessibilidade */
+.painel-acessibilidade {
+    background-color: var(--cor-secundaria);
+    border: 2px solid var(--cor-primaria);
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+.painel-label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+.botoes-controle {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+/* Botões Grandes e Fáceis de Clicar */
+.btn-controle {
+    background-color: var(--bg-card);
+    border: 2px solid var(--cor-primaria);
+    color: var(--texto-principal);
+    padding: 12px 18px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.1s;
+}
+
+.btn-controle:active {
+    transform: scale(0.95);
+}
+
+.btn-controle:focus-visible {
+    outline: 4px solid var(--cor-primaria);
+}
+
+/* Navegação Principal */
+nav {
+    margin-bottom: 20px;
+}
+
+.menu-ancoras {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+@media (max-width: 600px) {
+    .menu-ancoras {
+        grid-template-columns: 1fr;
+    }
+}
+
+.link-ancora {
+    display: block;
+    text-decoration: none;
+    background-color: var(--bg-card);
+    border: 3px solid var(--borda);
+    color: var(--texto-principal);
+    padding: 20px;
+    border-radius: var(--raio-borda);
+    text-align: center;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.link-ancora:hover,
+.link-ancora:focus-visible {
+    border-color: var(--cor-primaria);
+    background-color: var(--cor-secundaria);
+}
+
+.link-ancora span {
+    display: block;
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+}
+
+/* Seções de Conteúdo */
+section {
+    background-color: var(--bg-card);
+    border: 3px solid var(--borda);
+    border-radius: var(--raio-borda);
+    padding: 24px;
+    margin-bottom: 25px;
+    scroll-margin-top: 20px;
+    /* Facilita a rolagem via âncora */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+section:focus-visible {
+    outline: 3px solid var(--cor-primaria);
+}
+
+h2 {
+    font-size: 1.6rem;
+    color: var(--cor-primaria);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 3px solid var(--cor-secundaria);
+    padding-bottom: 10px;
+}
+
+/* Detalhes Expansíveis (Acordeon Sem JavaScript) */
+details {
+    background-color: var(--bg-principal);
+    border: 2px solid var(--borda);
+    border-radius: 12px;
+    margin-bottom: 15px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+}
+
+details[open] {
+    border-color: var(--cor-primaria);
+}
+
+summary {
+    padding: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    list-style: none;
+    /* Esconde seta padrão */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+    background-color: var(--bg-card);
+}
+
+summary::-webkit-details-marker {
+    display: none;
+    /* Esconde seta no Safari */
+}
+
+/* Seta customizada grande */
+summary::after {
+    content: "➕";
+    font-size: 1.2rem;
+    color: var(--cor-primaria);
+}
+
+details[open] summary::after {
+    content: "➖";
+}
+
+summary:focus-visible {
+    outline: 3px solid var(--cor-primaria);
+    background-color: var(--cor-secundaria);
+}
+
+.detalhes-conteudo {
+    padding: 20px;
+    border-top: 2px solid var(--borda);
+    background-color: var(--bg-principal);
+}
+
+/* Dicas Rápidas e Alertas */
+.alerta-caixa {
+    background-color: #ffebee;
+    border-left: 8px solid var(--cor-alerta);
+    color: #b71c1c;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+#toggle-contraste:checked~.app-wrapper .alerta-caixa {
+    background-color: #2c1a1a;
+    border-left-color: var(--cor-alerta);
+    color: #ff8a80;
+}
+
+.sucesso-caixa {
+    background-color: #e8f5e9;
+    border-left: 8px solid var(--cor-destaque);
+    color: #1b5e20;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+#toggle-contraste:checked~.app-wrapper .sucesso-caixa {
+    background-color: #162519;
+    border-left-color: var(--cor-destaque);
+    color: #a7f3d0;
+}
+
+/* Lista de Verificação Interativa (Checklist) */
+.checklist-seguranca {
+    list-style: none;
+    margin-top: 15px;
+}
+
+.checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    background-color: var(--bg-principal);
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    user-select: none;
+}
+
+.checklist-item:hover {
+    border-color: var(--cor-primaria);
+}
+
+/* Checkbox Grande e Fácil de Tocar */
+.checklist-item input[type="checkbox"] {
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    accent-color: var(--cor-destaque);
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* Estilo riscado e verde quando marcado */
+.checklist-item input[type="checkbox"]:checked+span {
+    text-decoration: line-through;
+    color: var(--texto-secundario);
+    opacity: 0.8;
+}
+
+/* Seção de Contatos Rápidos */
+.contato-grade {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+@media (max-width: 600px) {
+    .contato-grade {
+        grid-template-columns: 1fr;
+    }
+}
+
+.cartao-contato {
+    background-color: var(--bg-principal);
+    border: 2px solid var(--borda);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.cartao-contato h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: var(--texto-principal);
+}
+
+.btn-ligar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: var(--cor-primaria);
+    color: var(--bg-card) !important;
+    text-decoration: none;
+    padding: 15px 25px;
+    border-radius: 50px;
+    font-weight: bold;
+    width: 100%;
+    margin-top: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn-ligar:hover,
+.btn-ligar:focus-visible {
+    opacity: 0.9;
+    outline: 3px solid var(--texto-principal);
+}
+
+/* Botão Voltar ao Topo Dinâmico */
+.ir-topo {
+    display: block;
+    text-align: center;
+    margin-top: 30px;
+    text-decoration: none;
+    color: var(--cor-primaria);
+    font-weight: bold;
+    background-color: var(--cor-secundaria);
+    padding: 12px;
+    border-radius: 10px;
+    border: 2px solid var(--cor-primaria);
+}
+
+.ir-topo:hover {
+    background-color: var(--cor-primaria);
+    color: var(--bg-card);
+}
+
+/* Rodapé Informativo */
+footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px;
+    border-top: 2px solid var(--borda);
+    color: var(--texto-secundario);
+    font-size: 0.9rem;
+}
